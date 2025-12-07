@@ -1,6 +1,10 @@
 from rest_framework import generics, permissions
 from .serializers import RegisterSerializer, UserSerializer
 from .models import User
+from django.http import HttpResponse
+
+def home(request):
+    return HttpResponse("Welcome to Beach Academy!")
 
 class RegisterView(generics.CreateAPIView):
     queryset = User.objects.all()
@@ -13,3 +17,5 @@ class ProfileView(generics.RetrieveAPIView):
 
     def get_object(self):
         return self.request.user
+
+
